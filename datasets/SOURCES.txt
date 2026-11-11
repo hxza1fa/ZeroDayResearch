@@ -1,0 +1,30 @@
+Flow tables named in the phase-2 methodology. Packet captures were not kept.
+These files are local only and are listed in .gitignore.
+
+CICIoT2023
+  Official: https://www.unb.ca/cic/datasets/iotdataset-2023.html
+  Files: datasets/CICIoT2023/CSV/MERGED_CSV/Merged01.csv through Merged63.csv
+  Mirror of the official merged flow CSVs: https://huggingface.co/datasets/bencorn/CIC-IoT-2023
+
+CIC-DDoS2019
+  Official: https://www.unb.ca/cic/datasets/ddos-2019.html
+  Files: the CSV days 01-12 and 03-11, extracted under datasets/CIC-DDoS2019/
+  Mirror: https://huggingface.co/datasets/bencorn/CICDDoS2019
+
+CIC-IDS2017
+  Official: https://www.unb.ca/cic/datasets/ids-2017.html
+  Files: datasets/CIC-IDS2017/MachineLearningCVE/*.csv
+  Mirror of MachineLearningCSV.zip: https://huggingface.co/datasets/bencorn/CICIDS2017
+
+NF-ToN-IoT
+  Official: https://www.cyber.uq.edu.au/project/machine-learning-based-nids-datasets
+  File: datasets/NF-ToN-IoT/7ca78ae35fa4961a_MOHANAD_A4706/data/NF-ToN-IoT.csv
+  Record: https://rdm.uq.edu.au/files/2ad93cd0-ef9c-11ed-827d-e762de186848
+
+IoT-23
+  Official: https://www.stratosphereips.org/datasets-iot23
+  Files: datasets/IoT-23/*/bro/conn.log.labeled (23 scenarios) plus each scenario README
+  The labeled flows were taken from iot_23_datasets_full.tar.gz. The pcap files in that archive were not kept.
+  Citation: Sebastian Garcia, Agustin Parmisano, and Maria Jose Erquiaga (2020), doi:10.5281/zenodo.4743746
+
+Not downloaded, because the phase-2 report drops them: NSL-KDD, UGRansome, Lycos2017.

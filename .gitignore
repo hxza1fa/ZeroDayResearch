@@ -1,0 +1,3 @@
+# Flow datasets are local only. They are several tens of gigabytes.
+datasets/*
+!datasets/SOURCES.txt
