@@ -1,3 +1,9 @@
 # Flow datasets are local only. They are several tens of gigabytes.
 datasets/*
 !datasets/SOURCES.txt
+
+# Local uv environment and generated Python files.
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
