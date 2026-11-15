@@ -1,0 +1,59 @@
+{
+  "step": "3.9 ablation",
+  "baseline": "unknown flag without the feature list",
+  "dataset": "CICIoT2023",
+  "loop": "A",
+  "held_out_family": "BruteForce",
+  "models": {
+    "lightgbm": {
+      "unknown_recall": 0.011354549816088277,
+      "top_features_held_out": [
+        "Number",
+        "HTTPS",
+        "IAT",
+        "Max",
+        "Tot sum"
+      ],
+      "top_features_benign_unknown": [
+        "Number",
+        "HTTPS",
+        "IAT",
+        "Max",
+        "Tot sum"
+      ],
+      "shared_top_features": [
+        "Number",
+        "HTTPS",
+        "IAT",
+        "Max",
+        "Tot sum"
+      ],
+      "shared_count": 5
+    },
+    "random-forest": {
+      "unknown_recall": 0.027346873500719654,
+      "top_features_held_out": [
+        "Number",
+        "Tot sum",
+        "Rate",
+        "HTTPS",
+        "Max"
+      ],
+      "top_features_benign_unknown": [
+        "Number",
+        "Tot sum",
+        "Rate",
+        "HTTPS",
+        "Max"
+      ],
+      "shared_top_features": [
+        "Number",
+        "Tot sum",
+        "Rate",
+        "HTTPS",
+        "Max"
+      ],
+      "shared_count": 5
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "step": "3.9 ablation",
+  "baseline": "unknown flag without the feature list",
+  "dataset": "CICIoT2023",
+  "loop": "A",
+  "held_out_family": "DDoS",
+  "models": {
+    "lightgbm": {
+      "unknown_recall": 1.599196590853123e-05,
+      "top_features_held_out": [
+        "Max",
+        "Tot sum",
+        "Variance",
+        "Std",
+        "TCP"
+      ],
+      "top_features_benign_unknown": [
+        "IAT",
+        "ack_flag_number",
+        "Tot sum",
+        "Rate",
+        "HTTPS"
+      ],
+      "shared_top_features": [
+        "Tot sum"
+      ],
+      "shared_count": 1
+    },
+    "random-forest": {
+      "unknown_recall": 4.423309719380978e-06,
+      "top_features_held_out": [
+        "Number",
+        "Min",
+        "AVG",
+        "IAT",
+        "HTTPS"
+      ],
+      "top_features_benign_unknown": [
+        "Number",
+        "Tot sum",
+        "HTTPS",
+        "IAT",
+        "AVG"
+      ],
+      "shared_top_features": [
+        "Number",
+        "AVG",
+        "IAT",
+        "HTTPS"
+      ],
+      "shared_count": 4
+    }
+  }
+}

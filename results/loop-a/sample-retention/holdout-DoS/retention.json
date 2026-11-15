@@ -1,0 +1,124 @@
+{
+  "step": "3.9 ablation",
+  "baseline": "sample retention 100%, 50%, and 10%",
+  "dataset": "CICIoT2023",
+  "loop": "A",
+  "held_out_family": "DoS",
+  "model": "LightGBM",
+  "hyperparameters": {
+    "n_estimators": 40,
+    "max_depth": 4,
+    "num_leaves": 15,
+    "learning_rate": 0.1,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "features": [
+    "Tot sum",
+    "AVG",
+    "Max",
+    "IAT",
+    "Header_Length",
+    "Number",
+    "Rate",
+    "Protocol Type",
+    "TCP",
+    "ack_count",
+    "Std",
+    "Variance",
+    "Min",
+    "HTTPS",
+    "Time_To_Live",
+    "ack_flag_number",
+    "psh_flag_number",
+    "UDP",
+    "syn_flag_number",
+    "ICMP"
+  ],
+  "class_names": [
+    "Benign",
+    "DDoS",
+    "Mirai",
+    "Recon",
+    "Spoofing",
+    "Web",
+    "BruteForce"
+  ],
+  "retention": {
+    "1.0": {
+      "fit_rows": 12857802,
+      "metrics": {
+        "threshold": 0.7387731075286865,
+        "held_out_recall": 4.963335705002935e-05,
+        "precision": 0.041988197911938266,
+        "auroc_against_benign": 0.07117047249330244,
+        "test_benign_false_positive_rate": 0.01014222039622975,
+        "known_attack_unknown_rate": 0.0006885479187342796,
+        "unknown_rate_by_family": {
+          "Benign": 0.01014222039622975,
+          "DDoS": 5.5291362085692256e-05,
+          "DoS": 4.963335705002935e-05,
+          "Mirai": 0.00025272690203540724,
+          "Recon": 0.00886695738658098,
+          "Spoofing": 0.007125208297419985,
+          "Web": 0.010590976488032196,
+          "BruteForce": 0.007996801279488205
+        },
+        "counts": {
+          "test_rows": 6983647,
+          "held_out_rows": 3727332,
+          "benign_rows": 209323,
+          "known_attack_rows": 3046992,
+          "flagged_unknown": 4406,
+          "held_out_flagged_unknown": 185
+        }
+      },
+      "source": "results/loop-a/proposed-model holdout LightGBM"
+    },
+    "0.5": {
+      "fit_rows": 6428899,
+      "fit_seconds": 45.3,
+      "validation_false_positive_rate": 0.010002508091581173,
+      "metrics": {
+        "threshold": 0.7405844926834106,
+        "held_out_recall": 2.6828841648664515e-06,
+        "precision": 0.0024509803921568627,
+        "auroc_against_benign": 0.03310535862939726,
+        "test_benign_false_positive_rate": 0.009955905466671125,
+        "known_attack_unknown_rate": 0.0006517903558657193,
+        "counts": {
+          "test_rows": 6983647,
+          "held_out_rows": 3727332,
+          "benign_rows": 209323,
+          "known_attack_rows": 3046992,
+          "flagged_unknown": 4080,
+          "held_out_flagged_unknown": 10
+        }
+      }
+    },
+    "0.1": {
+      "fit_rows": 1285779,
+      "fit_seconds": 8.6,
+      "validation_false_positive_rate": 0.010002508091581173,
+      "metrics": {
+        "threshold": 0.7403841614723206,
+        "held_out_recall": 0.00015614385839522748,
+        "precision": 0.1264118158123371,
+        "auroc_against_benign": 0.08348289378672522,
+        "test_benign_false_positive_rate": 0.009975014690215599,
+        "known_attack_unknown_rate": 0.0006347243445338879,
+        "counts": {
+          "test_rows": 6983647,
+          "held_out_rows": 3727332,
+          "benign_rows": 209323,
+          "known_attack_rows": 3046992,
+          "flagged_unknown": 4604,
+          "held_out_flagged_unknown": 582
+        }
+      }
+    }
+  },
+  "seconds": 85.8
+}

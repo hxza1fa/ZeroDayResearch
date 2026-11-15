@@ -1,0 +1,59 @@
+{
+  "step": "3.9 ablation",
+  "baseline": "unknown flag without the feature list",
+  "dataset": "CICIoT2023",
+  "loop": "A",
+  "held_out_family": "Spoofing",
+  "models": {
+    "lightgbm": {
+      "unknown_recall": 0.013719442120457115,
+      "top_features_held_out": [
+        "Number",
+        "Max",
+        "IAT",
+        "Tot sum",
+        "HTTPS"
+      ],
+      "top_features_benign_unknown": [
+        "Number",
+        "Tot sum",
+        "IAT",
+        "Max",
+        "HTTPS"
+      ],
+      "shared_top_features": [
+        "Number",
+        "Max",
+        "IAT",
+        "Tot sum",
+        "HTTPS"
+      ],
+      "shared_count": 5
+    },
+    "random-forest": {
+      "unknown_recall": 0.16394836764151552,
+      "top_features_held_out": [
+        "IAT",
+        "Number",
+        "ack_flag_number",
+        "Rate",
+        "Tot sum"
+      ],
+      "top_features_benign_unknown": [
+        "IAT",
+        "Number",
+        "Rate",
+        "ack_flag_number",
+        "Tot sum"
+      ],
+      "shared_top_features": [
+        "IAT",
+        "Number",
+        "ack_flag_number",
+        "Rate",
+        "Tot sum"
+      ],
+      "shared_count": 5
+    }
+  }
+}

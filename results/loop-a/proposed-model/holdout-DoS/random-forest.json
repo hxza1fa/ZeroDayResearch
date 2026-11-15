@@ -1,0 +1,382 @@
+{
+  "step": "3.4 proposed model",
+  "dataset": "CICIoT2023",
+  "held_out_family": "DoS",
+  "model": "Random forest",
+  "hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 4,
+    "max_features": "sqrt",
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 40,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "features": [
+    "Tot sum",
+    "AVG",
+    "Max",
+    "IAT",
+    "Header_Length",
+    "Number",
+    "Rate",
+    "Protocol Type",
+    "TCP",
+    "ack_count",
+    "Std",
+    "Variance",
+    "Min",
+    "HTTPS",
+    "Time_To_Live",
+    "ack_flag_number",
+    "psh_flag_number",
+    "UDP",
+    "syn_flag_number",
+    "ICMP"
+  ],
+  "class_names": [
+    "Benign",
+    "DDoS",
+    "Mirai",
+    "Recon",
+    "Spoofing",
+    "Web",
+    "BruteForce"
+  ],
+  "split": {
+    "train_file": "datasets/preprocessed/CICIoT2023/holdout-DoS/train.parquet",
+    "test_file": "datasets/preprocessed/CICIoT2023/holdout-DoS/test.parquet",
+    "feature_file": "results/feature-selection/holdout-DoS.json",
+    "validation": "20% of benign training rows, seed 42, used only to set the cutoff",
+    "fit": "every remaining training row; the withheld family is absent",
+    "test": "every withheld-family row and the fixed 20% of every other family"
+  },
+  "train_rows_loaded": 13025260,
+  "fit_rows": 12857802,
+  "validation_rows": 167458,
+  "validation_false_positive_rate": 0.01196717983016637,
+  "fit_seconds": 197.6,
+  "predict_seconds": 9.8,
+  "flows_per_second": 712331.8,
+  "leaf_count": 596,
+  "metrics": {
+    "threshold": 0.7787017822265625,
+    "held_out_recall": 1.0731536659465806e-06,
+    "precision": 0.0008169934640522876,
+    "auroc_against_benign": 0.0009758471691198274,
+    "test_benign_false_positive_rate": 0.011551525632634733,
+    "known_attack_unknown_rate": 0.000811948308364446,
+    "unknown_rate_by_family": {
+      "Benign": 0.011551525632634733,
+      "DDoS": 4.2531816988994044e-07,
+      "DoS": 1.0731536659465806e-06,
+      "Mirai": 6.37126643786741e-06,
+      "Recon": 0.009853874990436846,
+      "Spoofing": 0.012894328564040682,
+      "Web": 0.00487184918449481,
+      "BruteForce": 0.01479408236705318
+    },
+    "counts": {
+      "test_rows": 6983647,
+      "held_out_rows": 3727332,
+      "benign_rows": 209323,
+      "known_attack_rows": 3046992,
+      "flagged_unknown": 4896,
+      "held_out_flagged_unknown": 4
+    }
+  },
+  "explanations": {
+    "held_out_unknown": {
+      "sampled": 4,
+      "feature_counts": {
+        "Number": 4,
+        "AVG": 3,
+        "Tot sum": 3,
+        "ack_flag_number": 3,
+        "Max": 2,
+        "Min": 2,
+        "IAT": 1,
+        "Rate": 1,
+        "ack_count": 1
+      },
+      "examples": [
+        [
+          {
+            "feature": "Number",
+            "contribution": 0.0189
+          },
+          {
+            "feature": "IAT",
+            "contribution": 0.0188
+          },
+          {
+            "feature": "Tot sum",
+            "contribution": 0.011
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.0107
+          },
+          {
+            "feature": "Rate",
+            "contribution": 0.0094
+          }
+        ],
+        [
+          {
+            "feature": "Number",
+            "contribution": 0.0167
+          },
+          {
+            "feature": "Tot sum",
+            "contribution": 0.0118
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.0099
+          },
+          {
+            "feature": "AVG",
+            "contribution": 0.0091
+          },
+          {
+            "feature": "Max",
+            "contribution": 0.0077
+          }
+        ],
+        [
+          {
+            "feature": "Min",
+            "contribution": -0.0326
+          },
+          {
+            "feature": "AVG",
+            "contribution": 0.0231
+          },
+          {
+            "feature": "Max",
+            "contribution": 0.0228
+          },
+          {
+            "feature": "ack_count",
+            "contribution": 0.0159
+          },
+          {
+            "feature": "Number",
+            "contribution": 0.0152
+          }
+        ]
+      ]
+    },
+    "benign_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "Number": 1974,
+        "ack_flag_number": 1540,
+        "Min": 1192,
+        "IAT": 1088,
+        "Max": 1077,
+        "Tot sum": 930,
+        "HTTPS": 888,
+        "AVG": 852,
+        "syn_flag_number": 201,
+        "Rate": 150,
+        "Header_Length": 39,
+        "Variance": 35,
+        "TCP": 13,
+        "UDP": 11,
+        "Time_To_Live": 4,
+        "Protocol Type": 2,
+        "Std": 2,
+        "ack_count": 2
+      },
+      "examples": [
+        [
+          {
+            "feature": "Number",
+            "contribution": 0.0158
+          },
+          {
+            "feature": "AVG",
+            "contribution": 0.0113
+          },
+          {
+            "feature": "Tot sum",
+            "contribution": 0.0108
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.0099
+          },
+          {
+            "feature": "Min",
+            "contribution": 0.0083
+          }
+        ],
+        [
+          {
+            "feature": "HTTPS",
+            "contribution": 0.0296
+          },
+          {
+            "feature": "Number",
+            "contribution": 0.0159
+          },
+          {
+            "feature": "IAT",
+            "contribution": 0.0135
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.01
+          },
+          {
+            "feature": "Max",
+            "contribution": -0.0093
+          }
+        ],
+        [
+          {
+            "feature": "Number",
+            "contribution": 0.0159
+          },
+          {
+            "feature": "Tot sum",
+            "contribution": 0.0119
+          },
+          {
+            "feature": "AVG",
+            "contribution": 0.0096
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.0094
+          },
+          {
+            "feature": "Min",
+            "contribution": 0.007
+          }
+        ]
+      ]
+    },
+    "known_attack_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "Number": 1880,
+        "IAT": 1310,
+        "ack_flag_number": 1231,
+        "Min": 1132,
+        "Tot sum": 1088,
+        "Max": 874,
+        "AVG": 514,
+        "HTTPS": 510,
+        "Rate": 436,
+        "syn_flag_number": 397,
+        "Header_Length": 216,
+        "Variance": 178,
+        "UDP": 177,
+        "TCP": 23,
+        "ack_count": 17,
+        "Protocol Type": 12,
+        "Std": 3,
+        "Time_To_Live": 2
+      },
+      "examples": [
+        [
+          {
+            "feature": "Number",
+            "contribution": 0.0436
+          },
+          {
+            "feature": "Min",
+            "contribution": -0.0245
+          },
+          {
+            "feature": "IAT",
+            "contribution": 0.0201
+          },
+          {
+            "feature": "Max",
+            "contribution": 0.02
+          },
+          {
+            "feature": "syn_flag_number",
+            "contribution": 0.0073
+          }
+        ],
+        [
+          {
+            "feature": "Number",
+            "contribution": 0.0159
+          },
+          {
+            "feature": "Tot sum",
+            "contribution": 0.0127
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.0099
+          },
+          {
+            "feature": "AVG",
+            "contribution": 0.0091
+          },
+          {
+            "feature": "Min",
+            "contribution": 0.0076
+          }
+        ],
+        [
+          {
+            "feature": "HTTPS",
+            "contribution": 0.0296
+          },
+          {
+            "feature": "Number",
+            "contribution": 0.0217
+          },
+          {
+            "feature": "Max",
+            "contribution": -0.0145
+          },
+          {
+            "feature": "IAT",
+            "contribution": 0.0117
+          },
+          {
+            "feature": "ack_flag_number",
+            "contribution": 0.0104
+          }
+        ]
+      ]
+    },
+    "top_features_held_out": [
+      "Number",
+      "AVG",
+      "Tot sum",
+      "ack_flag_number",
+      "Max"
+    ],
+    "top_features_benign_unknown": [
+      "Number",
+      "ack_flag_number",
+      "Min",
+      "IAT",
+      "Max"
+    ],
+    "shared_top_features": [
+      "Number",
+      "ack_flag_number",
+      "Max"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "step": "3.4 baseline",
+  "baseline": "CNN embedding followed by a linear one-class SVM",
+  "dataset": "CICIoT2023",
+  "loop": "A",
+  "held_out_family": "Recon",
+  "hyperparameters": {
+    "cnn": {
+      "channels": 8,
+      "kernel": 3,
+      "epochs": 4,
+      "batch_size": 4096,
+      "learning_rate": 0.01
+    },
+    "one_class_svm": {
+      "nu": 0.01,
+      "random_state": 42
+    }
+  },
+  "features": [
+    "Tot sum",
+    "AVG",
+    "Max",
+    "Protocol Type",
+    "Header_Length",
+    "IAT",
+    "Rate",
+    "Number",
+    "Min",
+    "TCP",
+    "Std",
+    "ack_count",
+    "Time_To_Live",
+    "ack_flag_number",
+    "psh_flag_number",
+    "HTTPS",
+    "UDP",
+    "ICMP",
+    "syn_flag_number",
+    "fin_flag_number",
+    "HTTP",
+    "ARP",
+    "DNS",
+    "DHCP"
+  ],
+  "fit_rows": 669832,
+  "validation_rows": 167458,
+  "validation_false_positive_rate": 0.010002508091581173,
+  "fit_seconds": 144.4,
+  "predict_seconds": 82.3,
+  "flows_per_second": 54993.7,
+  "metrics": {
+    "threshold": -0.8773840069770813,
+    "held_out_recall": 0.06148563769315631,
+    "precision": 0.013284445621346355,
+    "auroc_against_benign": 0.6487396847595204,
+    "test_benign_false_positive_rate": 0.01024254381983824,
+    "known_attack_unknown_rate": 0.8145189128252408,
+    "counts": {
+      "test_rows": 4524622,
+      "held_out_rows": 653551,
+      "benign_rows": 209323,
+      "known_attack_rows": 3661748,
+      "flagged_unknown": 3024891,
+      "held_out_flagged_unknown": 40184
+    }
+  },
+  "proposed_lightgbm_recall": 0.009546309316334914
+}
