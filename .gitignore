@@ -7,3 +7,6 @@ datasets/*
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# The report for phase-3
+report/
