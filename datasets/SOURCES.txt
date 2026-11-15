@@ -3,7 +3,8 @@ These files are local only and are listed in .gitignore.
 
 CICIoT2023
   Official: https://www.unb.ca/cic/datasets/iotdataset-2023.html
-  Files: datasets/CICIoT2023/CSV/MERGED_CSV/Merged01.csv through Merged63.csv
+  Original files: datasets/original/CICIoT2023/CSV/MERGED_CSV/Merged01.csv through Merged63.csv
+  Preprocessed hold-outs: datasets/preprocessed/CICIoT2023/holdout-*/train.parquet and test.parquet
   Mirror of the official merged flow CSVs: https://huggingface.co/datasets/bencorn/CIC-IoT-2023
 
 CIC-DDoS2019

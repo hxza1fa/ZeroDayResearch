@@ -1,0 +1,360 @@
+{
+  "step": "3.3 feature selection",
+  "dataset": "CICIoT2023",
+  "held_out_family": "Spoofing",
+  "train_rows": 15659065,
+  "fit_rows": 15381261,
+  "validation_rows": 277804,
+  "probe_rows": 1711216,
+  "validation_fraction": 0.2,
+  "common_family_cap": 200000,
+  "capped_families": [
+    "DDoS",
+    "DoS",
+    "Mirai"
+  ],
+  "validation_by_family": {
+    "Benign": 167458,
+    "Recon": 104568,
+    "Web": 3777,
+    "BruteForce": 2001
+  },
+  "probe_by_family": {
+    "Benign": 669832,
+    "DDoS": 200000,
+    "DoS": 200000,
+    "Mirai": 200000,
+    "Recon": 418273,
+    "Web": 15107,
+    "BruteForce": 8004
+  },
+  "mi_bins": 16,
+  "mi_estimator": "quantile-binned discrete mutual information",
+  "false_positive_rate_target": 0.01,
+  "selection_rule": "smallest k whose macro rare-family recall is within 0.02 of the best candidate",
+  "eligible_rare_families": [
+    "Recon",
+    "Web",
+    "BruteForce"
+  ],
+  "seed": 42,
+  "model": {
+    "name": "LightGBM",
+    "n_estimators": 40,
+    "max_depth": 4,
+    "num_leaves": 15,
+    "learning_rate": 0.1,
+    "min_child_samples": 100,
+    "class_weight": "balanced",
+    "n_jobs": -1,
+    "verbosity": -1,
+    "random_state": 42,
+    "force_col_wise": true,
+    "max_bin": 63
+  },
+  "ranking": [
+    {
+      "feature": "Tot sum",
+      "mutual_information": 0.522281
+    },
+    {
+      "feature": "AVG",
+      "mutual_information": 0.459454
+    },
+    {
+      "feature": "Max",
+      "mutual_information": 0.359631
+    },
+    {
+      "feature": "Header_Length",
+      "mutual_information": 0.332063
+    },
+    {
+      "feature": "Protocol Type",
+      "mutual_information": 0.322826
+    },
+    {
+      "feature": "IAT",
+      "mutual_information": 0.285721
+    },
+    {
+      "feature": "Rate",
+      "mutual_information": 0.280963
+    },
+    {
+      "feature": "Number",
+      "mutual_information": 0.247763
+    },
+    {
+      "feature": "ack_count",
+      "mutual_information": 0.201142
+    },
+    {
+      "feature": "TCP",
+      "mutual_information": 0.194886
+    },
+    {
+      "feature": "Std",
+      "mutual_information": 0.185409
+    },
+    {
+      "feature": "Variance",
+      "mutual_information": 0.185409
+    },
+    {
+      "feature": "Min",
+      "mutual_information": 0.180108
+    },
+    {
+      "feature": "ack_flag_number",
+      "mutual_information": 0.155274
+    },
+    {
+      "feature": "Time_To_Live",
+      "mutual_information": 0.149482
+    },
+    {
+      "feature": "HTTPS",
+      "mutual_information": 0.12828
+    },
+    {
+      "feature": "psh_flag_number",
+      "mutual_information": 0.106313
+    },
+    {
+      "feature": "UDP",
+      "mutual_information": 0.090871
+    },
+    {
+      "feature": "ICMP",
+      "mutual_information": 0.061043
+    },
+    {
+      "feature": "syn_flag_number",
+      "mutual_information": 0.054906
+    },
+    {
+      "feature": "fin_flag_number",
+      "mutual_information": 0.040117
+    },
+    {
+      "feature": "rst_flag_number",
+      "mutual_information": 0.039381
+    },
+    {
+      "feature": "HTTP",
+      "mutual_information": 0.008508
+    },
+    {
+      "feature": "ARP",
+      "mutual_information": 0.007968
+    },
+    {
+      "feature": "DNS",
+      "mutual_information": 0.003209
+    },
+    {
+      "feature": "DHCP",
+      "mutual_information": 0.0
+    }
+  ],
+  "candidates": [
+    {
+      "k": 5,
+      "features": [
+        "Tot sum",
+        "AVG",
+        "Max",
+        "Header_Length",
+        "Protocol Type"
+      ],
+      "threshold": 0.9166058333041702,
+      "benign_false_positive_rate": 0.010002508091581173,
+      "rare_recall_macro": 0.12037202055930862,
+      "rare_recall": {
+        "Recon": 0.17740608981715247,
+        "Web": 0.09425469949695525,
+        "BruteForce": 0.08945527236381809
+      }
+    },
+    {
+      "k": 9,
+      "features": [
+        "Tot sum",
+        "AVG",
+        "Max",
+        "Header_Length",
+        "Protocol Type",
+        "IAT",
+        "Rate",
+        "Number",
+        "ack_count"
+      ],
+      "threshold": 0.9385639735500274,
+      "benign_false_positive_rate": 0.010002508091581173,
+      "rare_recall_macro": 0.14255566107826398,
+      "rare_recall": {
+        "Recon": 0.19402685333945374,
+        "Web": 0.1556791104050834,
+        "BruteForce": 0.07796101949025487
+      }
+    },
+    {
+      "k": 12,
+      "features": [
+        "Tot sum",
+        "AVG",
+        "Max",
+        "Header_Length",
+        "Protocol Type",
+        "IAT",
+        "Rate",
+        "Number",
+        "ack_count",
+        "TCP",
+        "Std",
+        "Variance"
+      ],
+      "threshold": 0.9365678199718521,
+      "benign_false_positive_rate": 0.010002508091581173,
+      "rare_recall_macro": 0.15683404689102565,
+      "rare_recall": {
+        "Recon": 0.21239767424068548,
+        "Web": 0.16415144294413556,
+        "BruteForce": 0.09395302348825588
+      }
+    },
+    {
+      "k": 15,
+      "features": [
+        "Tot sum",
+        "AVG",
+        "Max",
+        "Header_Length",
+        "Protocol Type",
+        "IAT",
+        "Rate",
+        "Number",
+        "ack_count",
+        "TCP",
+        "Std",
+        "Variance",
+        "Min",
+        "ack_flag_number",
+        "Time_To_Live"
+      ],
+      "threshold": 0.9364476183227946,
+      "benign_false_positive_rate": 0.010002508091581173,
+      "rare_recall_macro": 0.17141892590617316,
+      "rare_recall": {
+        "Recon": 0.20930877515109786,
+        "Web": 0.18400847233253906,
+        "BruteForce": 0.12093953023488256
+      }
+    },
+    {
+      "k": 20,
+      "features": [
+        "Tot sum",
+        "AVG",
+        "Max",
+        "Header_Length",
+        "Protocol Type",
+        "IAT",
+        "Rate",
+        "Number",
+        "ack_count",
+        "TCP",
+        "Std",
+        "Variance",
+        "Min",
+        "ack_flag_number",
+        "Time_To_Live",
+        "HTTPS",
+        "psh_flag_number",
+        "UDP",
+        "ICMP",
+        "syn_flag_number"
+      ],
+      "threshold": 0.9512208959718919,
+      "benign_false_positive_rate": 0.010002508091581173,
+      "rare_recall_macro": 0.23901860278686604,
+      "rare_recall": {
+        "Recon": 0.27561012929385664,
+        "Web": 0.1940693672226635,
+        "BruteForce": 0.24737631184407796
+      }
+    },
+    {
+      "k": 26,
+      "features": [
+        "Tot sum",
+        "AVG",
+        "Max",
+        "Header_Length",
+        "Protocol Type",
+        "IAT",
+        "Rate",
+        "Number",
+        "ack_count",
+        "TCP",
+        "Std",
+        "Variance",
+        "Min",
+        "ack_flag_number",
+        "Time_To_Live",
+        "HTTPS",
+        "psh_flag_number",
+        "UDP",
+        "ICMP",
+        "syn_flag_number",
+        "fin_flag_number",
+        "rst_flag_number",
+        "HTTP",
+        "ARP",
+        "DNS",
+        "DHCP"
+      ],
+      "threshold": 0.9451724539688294,
+      "benign_false_positive_rate": 0.010002508091581173,
+      "rare_recall_macro": 0.27288233231370557,
+      "rare_recall": {
+        "Recon": 0.29342628720067326,
+        "Web": 0.22637013502779985,
+        "BruteForce": 0.2988505747126437
+      }
+    }
+  ],
+  "chosen_k": 26,
+  "chosen_features": [
+    "Tot sum",
+    "AVG",
+    "Max",
+    "Header_Length",
+    "Protocol Type",
+    "IAT",
+    "Rate",
+    "Number",
+    "ack_count",
+    "TCP",
+    "Std",
+    "Variance",
+    "Min",
+    "ack_flag_number",
+    "Time_To_Live",
+    "HTTPS",
+    "psh_flag_number",
+    "UDP",
+    "ICMP",
+    "syn_flag_number",
+    "fin_flag_number",
+    "rst_flag_number",
+    "HTTP",
+    "ARP",
+    "DNS",
+    "DHCP"
+  ],
+  "chosen_rare_recall_macro": 0.27288233231370557,
+  "best_rare_recall_macro": 0.27288233231370557,
+  "seconds": 120.9
+}
