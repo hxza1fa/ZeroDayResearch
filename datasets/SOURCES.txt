@@ -27,5 +27,8 @@ IoT-23
   Files: datasets/IoT-23/*/bro/conn.log.labeled (23 scenarios) plus each scenario README
   The labeled flows were taken from iot_23_datasets_full.tar.gz. The pcap files in that archive were not kept.
   Citation: Sebastian Garcia, Agustin Parmisano, and Maria Jose Erquiaga (2020), doi:10.5281/zenodo.4743746
+  Size-capped table: datasets/IoT-23/reduced/flows.parquet and sample.json
+    Seed 42. PartOfAHorizontalPortScan and Okiru keep 5,000,000 flows each. Every other flow is kept.
+  Preprocessed hold-outs: datasets/preprocessed/IoT-23/holdout-*/train.parquet and test.parquet
 
 Not downloaded, because the phase-2 report drops them: NSL-KDD, UGRansome, Lycos2017.
