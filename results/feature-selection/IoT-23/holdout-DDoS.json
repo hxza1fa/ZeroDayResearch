@@ -1,0 +1,131 @@
+{
+  "step": "3.3 feature selection",
+  "dataset": "IoT-23",
+  "held_out_family": "DDoS",
+  "train_rows": 3641297,
+  "fit_rows": 2944250,
+  "validation_rows": 697047,
+  "probe_rows": 2944250,
+  "validation_fraction": 0.2,
+  "common_family_cap": 200000,
+  "capped_families": [],
+  "validation_by_family": {
+    "Benign": 687616,
+    "C&C": 7924,
+    "Attack": 1507
+  },
+  "probe_by_family": {
+    "Benign": 2750466,
+    "PortScan": 154910,
+    "Okiru": 1154,
+    "C&C": 31694,
+    "Attack": 6026
+  },
+  "mi_bins": 16,
+  "mi_estimator": "quantile-binned discrete mutual information",
+  "false_positive_rate_target": 0.01,
+  "selection_rule": "smallest k whose macro rare-family recall is within 0.02 of the best candidate",
+  "eligible_rare_families": [
+    "C&C",
+    "Attack"
+  ],
+  "seed": 42,
+  "model": {
+    "name": "LightGBM",
+    "n_estimators": 40,
+    "max_depth": 4,
+    "num_leaves": 15,
+    "learning_rate": 0.1,
+    "min_child_samples": 100,
+    "class_weight": "balanced",
+    "n_jobs": -1,
+    "verbosity": -1,
+    "random_state": 42,
+    "force_col_wise": true,
+    "max_bin": 63
+  },
+  "ranking": [
+    {
+      "feature": "orig_ip_bytes",
+      "mutual_information": 0.103475
+    },
+    {
+      "feature": "orig_pkts",
+      "mutual_information": 0.087104
+    },
+    {
+      "feature": "duration",
+      "mutual_information": 0.082962
+    },
+    {
+      "feature": "resp_port",
+      "mutual_information": 0.031826
+    },
+    {
+      "feature": "orig_port",
+      "mutual_information": 0.014086
+    },
+    {
+      "feature": "orig_bytes",
+      "mutual_information": 0.0
+    },
+    {
+      "feature": "resp_pkts",
+      "mutual_information": 0.0
+    },
+    {
+      "feature": "proto_udp",
+      "mutual_information": 0.0
+    }
+  ],
+  "candidates": [
+    {
+      "k": 5,
+      "features": [
+        "orig_ip_bytes",
+        "orig_pkts",
+        "duration",
+        "resp_port",
+        "orig_port"
+      ],
+      "threshold": 0.8661463086211223,
+      "benign_false_positive_rate": 0.010142288719285183,
+      "rare_recall_macro": 0.9983105510980728,
+      "rare_recall": {
+        "C&C": 0.9986118122160526,
+        "Attack": 0.9980092899800929
+      }
+    },
+    {
+      "k": 8,
+      "features": [
+        "orig_ip_bytes",
+        "orig_pkts",
+        "duration",
+        "resp_port",
+        "orig_port",
+        "orig_bytes",
+        "resp_pkts",
+        "proto_udp"
+      ],
+      "threshold": 0.7460417464883056,
+      "benign_false_positive_rate": 0.012123045420699925,
+      "rare_recall_macro": 1.0,
+      "rare_recall": {
+        "C&C": 1.0,
+        "Attack": 1.0
+      }
+    }
+  ],
+  "chosen_k": 5,
+  "chosen_features": [
+    "orig_ip_bytes",
+    "orig_pkts",
+    "duration",
+    "resp_port",
+    "orig_port"
+  ],
+  "chosen_rare_recall_macro": 0.9983105510980728,
+  "best_rare_recall_macro": 1.0,
+  "seconds": 33.6
+}
