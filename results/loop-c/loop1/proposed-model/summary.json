@@ -1,0 +1,82 @@
+{
+  "step": "3.4 proposed model",
+  "dataset": "IoT-23",
+  "models": {
+    "lightgbm": {
+      "label": "LightGBM",
+      "recall_by_family": {
+        "PortScan": 0.07682416067177245,
+        "Okiru": 0.7545076282940361,
+        "DDoS": 0.2705053326852536,
+        "C&C": 0.5102679563031319,
+        "Attack": 0.6910577740016992
+      },
+      "best_family": "Okiru",
+      "best_recall": 0.7545076282940361,
+      "worst_family": "PortScan",
+      "worst_recall": 0.07682416067177245,
+      "average_recall": 0.46063257039117855,
+      "common_family_recall": 0.36727904055035404,
+      "rare_family_recall": 0.6006628651524155,
+      "auroc_by_family": {
+        "PortScan": 0.6718791637417492,
+        "Okiru": 0.9584626390164633,
+        "DDoS": 0.9454297140748176,
+        "C&C": 0.6903404568392394,
+        "Attack": 0.8651072448507476
+      },
+      "precision_by_family": {
+        "PortScan": 0.5664242470395614,
+        "Okiru": 0.0995789859051803,
+        "DDoS": 0.9851364067108899,
+        "C&C": 0.717388218594748,
+        "Attack": 0.405799812909261
+      },
+      "test_false_positive_rate_by_family": {
+        "PortScan": 0.010253385315774716,
+        "Okiru": 0.010004409432695652,
+        "DDoS": 0.009984630974694046,
+        "C&C": 0.01021033808365357,
+        "Attack": 0.009984630974694046
+      }
+    },
+    "random-forest": {
+      "label": "Random forest",
+      "recall_by_family": {
+        "PortScan": 0.257750326642119,
+        "Okiru": 0.0970873786407767,
+        "DDoS": 0.16994455436654407,
+        "C&C": 0.20861014074268522,
+        "Attack": 0.7716652506372133
+      },
+      "best_family": "Attack",
+      "best_recall": 0.7716652506372133,
+      "worst_family": "Okiru",
+      "worst_recall": 0.0970873786407767,
+      "average_recall": 0.3010115302058677,
+      "common_family_recall": 0.1749274198831466,
+      "rare_family_recall": 0.49013769568994925,
+      "auroc_by_family": {
+        "PortScan": 0.8775690602622339,
+        "Okiru": 0.7890378500836484,
+        "DDoS": 0.938999022401788,
+        "C&C": 0.6330122285402866,
+        "Attack": 0.9933507326160187
+      },
+      "precision_by_family": {
+        "PortScan": 0.7372230428360413,
+        "Okiru": 0.006419368150763446,
+        "DDoS": 0.9761235031141541,
+        "C&C": 0.3653111739745403,
+        "Attack": 0.2129230769230769
+      },
+      "test_false_positive_rate_by_family": {
+        "PortScan": 0.010191723064357939,
+        "Okiru": 0.011071282726076501,
+        "DDoS": 0.010070725438936338,
+        "C&C": 0.009929949355513128,
+        "Attack": 0.010470948353792402
+      }
+    }
+  }
+}

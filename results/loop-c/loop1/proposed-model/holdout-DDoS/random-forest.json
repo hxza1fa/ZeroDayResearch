@@ -1,0 +1,335 @@
+{
+  "step": "3.4 proposed model",
+  "dataset": "IoT-23",
+  "held_out_family": "DDoS",
+  "model": "Random forest",
+  "hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 4,
+    "max_features": "sqrt",
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 40,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "features": [
+    "orig_ip_bytes",
+    "orig_pkts",
+    "duration",
+    "resp_port",
+    "orig_port"
+  ],
+  "class_names": [
+    "Benign",
+    "PortScan",
+    "Okiru",
+    "C&C",
+    "Attack"
+  ],
+  "split": {
+    "train_file": "datasets/preprocessed/IoT-23/holdout-DDoS/train.parquet",
+    "test_file": "datasets/preprocessed/IoT-23/holdout-DDoS/test.parquet",
+    "feature_file": "results/feature-selection/IoT-23/holdout-DDoS.json",
+    "validation": "20% of benign training rows, seed 42, used only to set the cutoff",
+    "fit": "every remaining training row; the withheld family is absent",
+    "test": "every withheld-family row and the fixed 20% of every other family"
+  },
+  "train_rows_loaded": 3641297,
+  "fit_rows": 2953681,
+  "validation_rows": 687616,
+  "validation_false_positive_rate": 0.010009947412509308,
+  "fit_seconds": 17.9,
+  "predict_seconds": 1.4,
+  "flows_per_second": 2225425.3,
+  "leaf_count": 619,
+  "metrics": {
+    "threshold": 0.6391638517379761,
+    "held_out_recall": 0.16994455436654407,
+    "precision": 0.9761235031141541,
+    "auroc_against_benign": 0.938999022401788,
+    "test_benign_false_positive_rate": 0.010070725438936338,
+    "known_attack_unknown_rate": 0.008227860559415783,
+    "unknown_rate_by_family": {
+      "Benign": 0.010070725438936338,
+      "PortScan": 0.0014201977948201513,
+      "Okiru": 0.0,
+      "DDoS": 0.16994455436654407,
+      "C&C": 0.00928823826350328,
+      "Attack": 0.14391927774827404
+    },
+    "counts": {
+      "test_rows": 3093183,
+      "held_out_rows": 2182859,
+      "benign_rows": 859521,
+      "known_attack_rows": 50803,
+      "flagged_unknown": 380039,
+      "held_out_flagged_unknown": 370965
+    }
+  },
+  "explanations": {
+    "held_out_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "duration": 2000,
+        "orig_ip_bytes": 2000,
+        "orig_pkts": 2000,
+        "orig_port": 2000,
+        "resp_port": 2000
+      },
+      "examples": [
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.1914
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.0397
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0335
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0204
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0201
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.2038
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.0824
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0359
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0221
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0196
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.1882
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.0458
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0335
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0191
+          },
+          {
+            "feature": "duration",
+            "contribution": 0.0018
+          }
+        ]
+      ]
+    },
+    "benign_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "duration": 2000,
+        "orig_ip_bytes": 2000,
+        "orig_pkts": 2000,
+        "orig_port": 2000,
+        "resp_port": 2000
+      },
+      "examples": [
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.0895
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0502
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0339
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0252
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0082
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.0895
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0502
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0339
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0252
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0082
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.2007
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.0821
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0267
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.017
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0159
+          }
+        ]
+      ]
+    },
+    "known_attack_unknown": {
+      "sampled": 418,
+      "feature_counts": {
+        "duration": 418,
+        "orig_ip_bytes": 418,
+        "orig_pkts": 418,
+        "orig_port": 418,
+        "resp_port": 418
+      },
+      "examples": [
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.0887
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0338
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0243
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.016
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0012
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.0887
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0338
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0243
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.016
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0012
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 0.0887
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0338
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0243
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.016
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0012
+          }
+        ]
+      ]
+    },
+    "top_features_held_out": [
+      "duration",
+      "orig_ip_bytes",
+      "orig_pkts",
+      "orig_port",
+      "resp_port"
+    ],
+    "top_features_benign_unknown": [
+      "duration",
+      "orig_ip_bytes",
+      "orig_pkts",
+      "orig_port",
+      "resp_port"
+    ],
+    "shared_top_features": [
+      "duration",
+      "orig_ip_bytes",
+      "orig_pkts",
+      "orig_port",
+      "resp_port"
+    ]
+  }
+}

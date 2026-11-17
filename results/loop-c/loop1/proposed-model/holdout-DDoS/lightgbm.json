@@ -1,0 +1,338 @@
+{
+  "step": "3.4 proposed model",
+  "dataset": "IoT-23",
+  "held_out_family": "DDoS",
+  "model": "LightGBM",
+  "hyperparameters": {
+    "boosting_type": "gbdt",
+    "class_weight": "balanced",
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.1,
+    "max_depth": 4,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 40,
+    "n_jobs": -1,
+    "num_leaves": 15,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1
+  },
+  "features": [
+    "orig_ip_bytes",
+    "orig_pkts",
+    "duration",
+    "resp_port",
+    "orig_port"
+  ],
+  "class_names": [
+    "Benign",
+    "PortScan",
+    "Okiru",
+    "C&C",
+    "Attack"
+  ],
+  "split": {
+    "train_file": "datasets/preprocessed/IoT-23/holdout-DDoS/train.parquet",
+    "test_file": "datasets/preprocessed/IoT-23/holdout-DDoS/test.parquet",
+    "feature_file": "results/feature-selection/IoT-23/holdout-DDoS.json",
+    "validation": "20% of benign training rows, seed 42, used only to set the cutoff",
+    "fit": "every remaining training row; the withheld family is absent",
+    "test": "every withheld-family row and the fixed 20% of every other family"
+  },
+  "train_rows_loaded": 3641297,
+  "fit_rows": 2953681,
+  "validation_rows": 687616,
+  "validation_false_positive_rate": 0.010017218912881608,
+  "fit_seconds": 9.0,
+  "predict_seconds": 1.8,
+  "flows_per_second": 1765323.0,
+  "leaf_count": 2991,
+  "metrics": {
+    "threshold": 0.4009532034397125,
+    "held_out_recall": 0.2705053326852536,
+    "precision": 0.9851364067108899,
+    "auroc_against_benign": 0.9454297140748176,
+    "test_benign_false_positive_rate": 0.009984630974694046,
+    "known_attack_unknown_rate": 0.006436627758203256,
+    "unknown_rate_by_family": {
+      "Benign": 0.009984630974694046,
+      "PortScan": 0.00815968187569396,
+      "Okiru": 0.0,
+      "DDoS": 0.2705053326852536,
+      "C&C": 0.00030287733467945484,
+      "Attack": 0.004248539564524694
+    },
+    "counts": {
+      "test_rows": 3093183,
+      "held_out_rows": 2182859,
+      "benign_rows": 859521,
+      "known_attack_rows": 50803,
+      "flagged_unknown": 599384,
+      "held_out_flagged_unknown": 590475
+    }
+  },
+  "explanations": {
+    "held_out_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "duration": 2000,
+        "orig_ip_bytes": 2000,
+        "orig_pkts": 2000,
+        "orig_port": 2000,
+        "resp_port": 2000
+      },
+      "examples": [
+        [
+          {
+            "feature": "resp_port",
+            "contribution": -1.7637
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": -1.1732
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.976
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.336
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.2126
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": -1.825
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": -1.0604
+          },
+          {
+            "feature": "duration",
+            "contribution": -1.0053
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.3585
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.213
+          }
+        ],
+        [
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": -1.0083
+          },
+          {
+            "feature": "resp_port",
+            "contribution": -0.4726
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.1134
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0551
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0046
+          }
+        ]
+      ]
+    },
+    "benign_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "duration": 2000,
+        "orig_ip_bytes": 2000,
+        "orig_pkts": 2000,
+        "orig_port": 2000,
+        "resp_port": 2000
+      },
+      "examples": [
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 2.6689
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.8693
+          },
+          {
+            "feature": "duration",
+            "contribution": 0.5205
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.435
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 3.1153
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.8575
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.4437
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0249
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 2.6689
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.8693
+          },
+          {
+            "feature": "duration",
+            "contribution": 0.5205
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.435
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0
+          }
+        ]
+      ]
+    },
+    "known_attack_unknown": {
+      "sampled": 327,
+      "feature_counts": {
+        "duration": 327,
+        "orig_ip_bytes": 327,
+        "orig_pkts": 327,
+        "orig_port": 327,
+        "resp_port": 327
+      },
+      "examples": [
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 3.3005
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.8401
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.76
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.4365
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0
+          }
+        ],
+        [
+          {
+            "feature": "resp_port",
+            "contribution": 2.9938
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.769
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.76
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.1274
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": 0.0
+          }
+        ],
+        [
+          {
+            "feature": "duration",
+            "contribution": 2.402
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.4241
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "contribution": 0.0057
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0019
+          },
+          {
+            "feature": "orig_pkts",
+            "contribution": -0.0001
+          }
+        ]
+      ]
+    },
+    "top_features_held_out": [
+      "duration",
+      "orig_ip_bytes",
+      "orig_pkts",
+      "orig_port",
+      "resp_port"
+    ],
+    "top_features_benign_unknown": [
+      "duration",
+      "orig_ip_bytes",
+      "orig_pkts",
+      "orig_port",
+      "resp_port"
+    ],
+    "shared_top_features": [
+      "duration",
+      "orig_ip_bytes",
+      "orig_pkts",
+      "orig_port",
+      "resp_port"
+    ]
+  }
+}

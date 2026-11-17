@@ -1,0 +1,338 @@
+{
+  "step": "3.4 proposed model",
+  "dataset": "IoT-23",
+  "held_out_family": "C&C",
+  "model": "LightGBM",
+  "hyperparameters": {
+    "boosting_type": "gbdt",
+    "class_weight": "balanced",
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.1,
+    "max_depth": 4,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 40,
+    "n_jobs": -1,
+    "num_leaves": 15,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1
+  },
+  "features": [
+    "resp_port",
+    "conn_state_S0",
+    "duration",
+    "conn_state_RSTOS0",
+    "orig_port"
+  ],
+  "class_names": [
+    "Benign",
+    "PortScan",
+    "Okiru",
+    "DDoS",
+    "Attack"
+  ],
+  "split": {
+    "train_file": "datasets/preprocessed/IoT-23/holdout-C&C/train.parquet",
+    "test_file": "datasets/preprocessed/IoT-23/holdout-C&C/test.parquet",
+    "feature_file": "results/feature-selection/IoT-23/holdout-C&C.json",
+    "validation": "20% of benign training rows, seed 42, used only to set the cutoff",
+    "fit": "every remaining training row; the withheld family is absent",
+    "test": "every withheld-family row and the fixed 20% of every other family"
+  },
+  "train_rows_loaded": 5347966,
+  "fit_rows": 4660350,
+  "validation_rows": 687616,
+  "validation_false_positive_rate": 0.01020918652271035,
+  "fit_seconds": 12.1,
+  "predict_seconds": 0.8,
+  "flows_per_second": 1821985.7,
+  "leaf_count": 2957,
+  "metrics": {
+    "threshold": 0.27452513575553894,
+    "held_out_recall": 0.5102679563031319,
+    "precision": 0.717388218594748,
+    "auroc_against_benign": 0.6903404568392394,
+    "test_benign_false_positive_rate": 0.01021033808365357,
+    "known_attack_unknown_rate": 0.0024692650847173646,
+    "unknown_rate_by_family": {
+      "Benign": 0.01021033808365357,
+      "PortScan": 0.002659643143026829,
+      "Okiru": 0.0,
+      "DDoS": 0.002457784741119449,
+      "C&C": 0.5102679563031319,
+      "Attack": 0.0015932023366967605
+    },
+    "counts": {
+      "test_rows": 1386514,
+      "held_out_rows": 49523,
+      "benign_rows": 859521,
+      "known_attack_rows": 477470,
+      "flagged_unknown": 35225,
+      "held_out_flagged_unknown": 25270
+    }
+  },
+  "explanations": {
+    "held_out_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "conn_state_RSTOS0": 2000,
+        "conn_state_S0": 2000,
+        "duration": 2000,
+        "orig_port": 2000,
+        "resp_port": 2000
+      },
+      "examples": [
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": 1.3069
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.391
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.078
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0435
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.0072
+          }
+        ],
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": 1.3069
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.391
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.078
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0435
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.0072
+          }
+        ],
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -1.7141
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.6322
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.4955
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0469
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0219
+          }
+        ]
+      ]
+    },
+    "benign_unknown": {
+      "sampled": 2000,
+      "feature_counts": {
+        "conn_state_RSTOS0": 2000,
+        "conn_state_S0": 2000,
+        "duration": 2000,
+        "orig_port": 2000,
+        "resp_port": 2000
+      },
+      "examples": [
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -0.9871
+          },
+          {
+            "feature": "resp_port",
+            "contribution": -0.7066
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.614
+          },
+          {
+            "feature": "duration",
+            "contribution": 0.2927
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0241
+          }
+        ],
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -1.8307
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.4434
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.414
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.1171
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0045
+          }
+        ],
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -1.6842
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.6263
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.4761
+          },
+          {
+            "feature": "duration",
+            "contribution": 0.1624
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0033
+          }
+        ]
+      ]
+    },
+    "known_attack_unknown": {
+      "sampled": 1179,
+      "feature_counts": {
+        "conn_state_RSTOS0": 1179,
+        "conn_state_S0": 1179,
+        "duration": 1179,
+        "orig_port": 1179,
+        "resp_port": 1179
+      },
+      "examples": [
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -1.1755
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.4606
+          },
+          {
+            "feature": "duration",
+            "contribution": 0.2601
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.0648
+          },
+          {
+            "feature": "resp_port",
+            "contribution": 0.0593
+          }
+        ],
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -1.529
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.2797
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.2397
+          },
+          {
+            "feature": "resp_port",
+            "contribution": -0.1358
+          },
+          {
+            "feature": "orig_port",
+            "contribution": -0.0008
+          }
+        ],
+        [
+          {
+            "feature": "conn_state_S0",
+            "contribution": -1.3219
+          },
+          {
+            "feature": "conn_state_RSTOS0",
+            "contribution": 0.2777
+          },
+          {
+            "feature": "orig_port",
+            "contribution": 0.057
+          },
+          {
+            "feature": "duration",
+            "contribution": -0.0194
+          },
+          {
+            "feature": "resp_port",
+            "contribution": -0.0028
+          }
+        ]
+      ]
+    },
+    "top_features_held_out": [
+      "conn_state_RSTOS0",
+      "conn_state_S0",
+      "duration",
+      "orig_port",
+      "resp_port"
+    ],
+    "top_features_benign_unknown": [
+      "conn_state_RSTOS0",
+      "conn_state_S0",
+      "duration",
+      "orig_port",
+      "resp_port"
+    ],
+    "shared_top_features": [
+      "conn_state_RSTOS0",
+      "conn_state_S0",
+      "duration",
+      "orig_port",
+      "resp_port"
+    ]
+  }
+}
