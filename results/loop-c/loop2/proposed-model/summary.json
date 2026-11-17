@@ -1,0 +1,259 @@
+{
+  "step": "loop C random splits",
+  "dataset": "IoT-23",
+  "loop": "C",
+  "splits": {
+    "80/20": {
+      "charts": {
+        "lightgbm": {
+          "unknown_recall_by_family": {
+            "PortScan": 0.009166731221111887,
+            "Okiru": 0.0,
+            "DDoS": 0.0036740789606296326,
+            "C&C": 0.0014134275618374558,
+            "Attack": 0.004779607010090282
+          },
+          "best_family": "PortScan",
+          "best_unknown_recall": 0.009166731221111887,
+          "worst_family": "Okiru",
+          "worst_unknown_recall": 0.0,
+          "average_unknown_recall": 0.0038067689507338513,
+          "common_family_unknown_recall": 0.004280270060580506,
+          "rare_family_unknown_recall": 0.003096517285963869
+        },
+        "random-forest": {
+          "unknown_recall_by_family": {
+            "PortScan": 0.0061714049629457484,
+            "Okiru": 0.006944444444444444,
+            "DDoS": 0.015777466259860918,
+            "C&C": 0.007874810701665826,
+            "Attack": 0.0037174721189591076
+          },
+          "best_family": "DDoS",
+          "best_unknown_recall": 0.015777466259860918,
+          "worst_family": "Attack",
+          "worst_unknown_recall": 0.0037174721189591076,
+          "average_unknown_recall": 0.00809711969757521,
+          "common_family_unknown_recall": 0.009631105222417037,
+          "rare_family_unknown_recall": 0.005796141410312467
+        }
+      },
+      "models": {
+        "lightgbm": {
+          "label": "LightGBM",
+          "accuracy": 0.9814395469286419,
+          "macro_f1": 0.9036790075461122,
+          "features": [
+            "resp_port",
+            "conn_state_S0",
+            "duration",
+            "conn_state_RSTOS0",
+            "orig_port"
+          ],
+          "fit_rows": 4699968,
+          "leaf_count": 3551,
+          "flows_per_second": 1394877.4,
+          "classification_recall_by_family": {
+            "Benign": 0.9828101931191908,
+            "PortScan": 0.7855501329821571,
+            "Okiru": 1.0,
+            "DDoS": 0.9963030153101894,
+            "C&C": 0.9703180212014134,
+            "Attack": 0.9941582580987786
+          },
+          "loop1_unknown_recall_by_family": {
+            "PortScan": 0.07682416067177245,
+            "Okiru": 0.7545076282940361,
+            "DDoS": 0.2705053326852536,
+            "C&C": 0.5102679563031319,
+            "Attack": 0.6910577740016992
+          },
+          "optimism_gap_by_family": {
+            "PortScan": 0.7087259723103847,
+            "Okiru": 0.24549237170596394,
+            "DDoS": 0.7257976826249357,
+            "C&C": 0.4600500648982815,
+            "Attack": 0.30310048409707935
+          },
+          "unknown_recall_by_family": {
+            "PortScan": 0.009166731221111887,
+            "Okiru": 0.0,
+            "DDoS": 0.0036740789606296326,
+            "C&C": 0.0014134275618374558,
+            "Attack": 0.004779607010090282
+          }
+        },
+        "random-forest": {
+          "label": "Random forest",
+          "accuracy": 0.9273358893336976,
+          "macro_f1": 0.5424658230157616,
+          "features": [
+            "resp_port",
+            "conn_state_S0",
+            "duration",
+            "conn_state_RSTOS0",
+            "orig_port"
+          ],
+          "fit_rows": 4699968,
+          "leaf_count": 622,
+          "flows_per_second": 1535923.0,
+          "classification_recall_by_family": {
+            "Benign": 0.9451299037487159,
+            "PortScan": 0.7524466134738038,
+            "Okiru": 0.9444444444444444,
+            "DDoS": 0.9088764281722145,
+            "C&C": 0.8671378091872791,
+            "Attack": 0.9957514604354754
+          },
+          "loop1_unknown_recall_by_family": {
+            "PortScan": 0.257750326642119,
+            "Okiru": 0.0970873786407767,
+            "DDoS": 0.16994455436654407,
+            "C&C": 0.20861014074268522,
+            "Attack": 0.7716652506372133
+          },
+          "optimism_gap_by_family": {
+            "PortScan": 0.4946962868316848,
+            "Okiru": 0.8473570658036678,
+            "DDoS": 0.7389318738056704,
+            "C&C": 0.6585276684445939,
+            "Attack": 0.2240862097982621
+          },
+          "unknown_recall_by_family": {
+            "PortScan": 0.0061714049629457484,
+            "Okiru": 0.006944444444444444,
+            "DDoS": 0.015777466259860918,
+            "C&C": 0.007874810701665826,
+            "Attack": 0.0037174721189591076
+          }
+        }
+      }
+    },
+    "70/30": {
+      "charts": {
+        "lightgbm": {
+          "unknown_recall_by_family": {
+            "PortScan": 0.009312974471088465,
+            "Okiru": 0.0,
+            "DDoS": 0.002864743196234909,
+            "C&C": 0.00121155011105876,
+            "Attack": 0.002831858407079646
+          },
+          "best_family": "PortScan",
+          "best_unknown_recall": 0.009312974471088465,
+          "worst_family": "Okiru",
+          "worst_unknown_recall": 0.0,
+          "average_unknown_recall": 0.003244225237092356,
+          "common_family_unknown_recall": 0.004059239222441125,
+          "rare_family_unknown_recall": 0.002021704259069203
+        },
+        "random-forest": {
+          "unknown_recall_by_family": {
+            "PortScan": 0.006507032070372347,
+            "Okiru": 0.006928406466512702,
+            "DDoS": 0.02803050432307462,
+            "C&C": 0.005115433802248099,
+            "Attack": 0.003185840707964602
+          },
+          "best_family": "DDoS",
+          "best_unknown_recall": 0.02803050432307462,
+          "worst_family": "Attack",
+          "worst_unknown_recall": 0.003185840707964602,
+          "average_unknown_recall": 0.009953443474034474,
+          "common_family_unknown_recall": 0.013821980953319891,
+          "rare_family_unknown_recall": 0.0041506372551063505
+        }
+      },
+      "models": {
+        "lightgbm": {
+          "label": "LightGBM",
+          "accuracy": 0.9808795032531572,
+          "macro_f1": 0.8942131283270114,
+          "features": [
+            "resp_port",
+            "conn_state_S0",
+            "duration",
+            "conn_state_RSTOS0",
+            "orig_port"
+          ],
+          "fit_rows": 4112471,
+          "leaf_count": 3563,
+          "flows_per_second": 1497954.3,
+          "classification_recall_by_family": {
+            "Benign": 0.9814609848434903,
+            "PortScan": 0.7870582362155928,
+            "Okiru": 1.0,
+            "DDoS": 0.9971123510745841,
+            "C&C": 0.9695766305445245,
+            "Attack": 0.9946902654867257
+          },
+          "loop1_unknown_recall_by_family": {
+            "PortScan": 0.07682416067177245,
+            "Okiru": 0.7545076282940361,
+            "DDoS": 0.2705053326852536,
+            "C&C": 0.5102679563031319,
+            "Attack": 0.6910577740016992
+          },
+          "optimism_gap_by_family": {
+            "PortScan": 0.7102340755438203,
+            "Okiru": 0.24549237170596394,
+            "DDoS": 0.7266070183893305,
+            "C&C": 0.45930867424139254,
+            "Attack": 0.30363249148502647
+          },
+          "unknown_recall_by_family": {
+            "PortScan": 0.009312974471088465,
+            "Okiru": 0.0,
+            "DDoS": 0.002864743196234909,
+            "C&C": 0.00121155011105876,
+            "Attack": 0.002831858407079646
+          }
+        },
+        "random-forest": {
+          "label": "Random forest",
+          "accuracy": 0.9274960464673113,
+          "macro_f1": 0.5483721733892732,
+          "features": [
+            "resp_port",
+            "conn_state_S0",
+            "duration",
+            "conn_state_RSTOS0",
+            "orig_port"
+          ],
+          "fit_rows": 4112471,
+          "leaf_count": 615,
+          "flows_per_second": 1904112.5,
+          "classification_recall_by_family": {
+            "Benign": 0.9452601876549798,
+            "PortScan": 0.7539550016353652,
+            "Okiru": 0.9445727482678984,
+            "DDoS": 0.9089039150472316,
+            "C&C": 0.8703641381167126,
+            "Attack": 0.9964601769911504
+          },
+          "loop1_unknown_recall_by_family": {
+            "PortScan": 0.257750326642119,
+            "Okiru": 0.0970873786407767,
+            "DDoS": 0.16994455436654407,
+            "C&C": 0.20861014074268522,
+            "Attack": 0.7716652506372133
+          },
+          "optimism_gap_by_family": {
+            "PortScan": 0.4962046749932462,
+            "Okiru": 0.8474853696271217,
+            "DDoS": 0.7389593606806875,
+            "C&C": 0.6617539973740274,
+            "Attack": 0.22479492635393716
+          },
+          "unknown_recall_by_family": {
+            "PortScan": 0.006507032070372347,
+            "Okiru": 0.006928406466512702,
+            "DDoS": 0.02803050432307462,
+            "C&C": 0.005115433802248099,
+            "Attack": 0.003185840707964602
+          }
+        }
+      }
+    }
+  }
+}

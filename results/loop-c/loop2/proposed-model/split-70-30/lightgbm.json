@@ -1,0 +1,1378 @@
+{
+  "step": "loop C random splits",
+  "dataset": "IoT-23",
+  "loop": "C",
+  "split": "70/30",
+  "model": "LightGBM",
+  "hyperparameters": {
+    "boosting_type": "gbdt",
+    "class_weight": "balanced",
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.1,
+    "max_depth": 4,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 40,
+    "n_jobs": -1,
+    "num_leaves": 15,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1
+  },
+  "features": [
+    "resp_port",
+    "conn_state_S0",
+    "duration",
+    "conn_state_RSTOS0",
+    "orig_port"
+  ],
+  "feature_selection": {
+    "chosen_k": 5,
+    "chosen_features": [
+      "resp_port",
+      "conn_state_S0",
+      "duration",
+      "conn_state_RSTOS0",
+      "orig_port"
+    ],
+    "candidates": [
+      {
+        "k": 5,
+        "rare_recall_macro": 0.9930044713688158,
+        "rare_recall": {
+          "C&C": 0.9860089427376316,
+          "Attack": 1.0
+        },
+        "benign_false_positive_rate": 0.01002885331347729
+      },
+      {
+        "k": 7,
+        "rare_recall_macro": 0.9941583729987018,
+        "rare_recall": {
+          "C&C": 0.9883167459974037,
+          "Attack": 1.0
+        },
+        "benign_false_positive_rate": 0.010178438463993193
+      }
+    ],
+    "capped_families": [
+      "DDoS"
+    ],
+    "selection_rule": "shortest list within 0.02 rare-family recall of the best list"
+  },
+  "class_names": [
+    "Benign",
+    "PortScan",
+    "Okiru",
+    "DDoS",
+    "C&C",
+    "Attack"
+  ],
+  "rows": {
+    "all_rows": 6734480,
+    "train_rows": 4714135,
+    "fit_rows": 4112471,
+    "validation_rows": 601664,
+    "test_rows": 2020345
+  },
+  "validation_false_positive_rate": 0.01010697000319115,
+  "fit_seconds": 11.5,
+  "predict_seconds": 1.3,
+  "flows_per_second": 1497954.3,
+  "leaf_count": 3563,
+  "accuracy": 0.9808795032531572,
+  "macro_f1": 0.8942131283270114,
+  "classification_recall_by_family": {
+    "Benign": 0.9814609848434903,
+    "PortScan": 0.7870582362155928,
+    "Okiru": 1.0,
+    "DDoS": 0.9971123510745841,
+    "C&C": 0.9695766305445245,
+    "Attack": 0.9946902654867257
+  },
+  "overall": {
+    "threshold": 0.31624841690063477,
+    "test_benign_false_positive_rate": 0.010222752061032467,
+    "known_attack_unknown_rate": 0.003341704693433133
+  },
+  "metrics_by_family": {
+    "PortScan": {
+      "threshold": 0.31624841690063477,
+      "held_out_recall": 0.009312974471088465,
+      "precision": 0.034628432439352236,
+      "auroc_against_benign": 0.12030721984396597,
+      "test_benign_false_positive_rate": 0.010222752061032467,
+      "known_attack_unknown_rate": 0.0028262649467363475,
+      "counts": {
+        "family_rows": 58091,
+        "benign_rows": 1289281,
+        "flagged_unknown": 15623,
+        "family_flagged_unknown": 541
+      }
+    },
+    "Okiru": {
+      "threshold": 0.31624841690063477,
+      "held_out_recall": 0.0,
+      "precision": 0.0,
+      "auroc_against_benign": 3.434160708507976e-05,
+      "test_benign_false_positive_rate": 0.010222752061032467,
+      "known_attack_unknown_rate": 0.0033436851160161558,
+      "counts": {
+        "family_rows": 433,
+        "benign_rows": 1289281,
+        "flagged_unknown": 15623,
+        "family_flagged_unknown": 0
+      }
+    },
+    "DDoS": {
+      "threshold": 0.31624841690063477,
+      "held_out_recall": 0.002864743196234909,
+      "precision": 0.1200793701593804,
+      "auroc_against_benign": 0.009713466312712377,
+      "test_benign_false_positive_rate": 0.010222752061032467,
+      "known_attack_unknown_rate": 0.007440359026848279,
+      "counts": {
+        "family_rows": 654858,
+        "benign_rows": 1289281,
+        "flagged_unknown": 15623,
+        "family_flagged_unknown": 1876
+      }
+    },
+    "C&C": {
+      "threshold": 0.31624841690063477,
+      "held_out_recall": 0.00121155011105876,
+      "precision": 0.0011521474748767842,
+      "auroc_against_benign": 0.010841369583510702,
+      "test_benign_false_positive_rate": 0.010222752061032467,
+      "known_attack_unknown_rate": 0.003385892626014546,
+      "counts": {
+        "family_rows": 14857,
+        "benign_rows": 1289281,
+        "flagged_unknown": 15623,
+        "family_flagged_unknown": 18
+      }
+    },
+    "Attack": {
+      "threshold": 0.31624841690063477,
+      "held_out_recall": 0.002831858407079646,
+      "precision": 0.0005120655443896819,
+      "auroc_against_benign": 0.007790850951960578,
+      "test_benign_false_positive_rate": 0.010222752061032467,
+      "known_attack_unknown_rate": 0.003343682499838652,
+      "counts": {
+        "family_rows": 2825,
+        "benign_rows": 1289281,
+        "flagged_unknown": 15623,
+        "family_flagged_unknown": 8
+      }
+    }
+  },
+  "explanations_by_family": {
+    "PortScan": {
+      "held_out_unknown": {
+        "sampled": 541,
+        "feature_counts": {
+          "conn_state_RSTOS0": 541,
+          "conn_state_S0": 541,
+          "duration": 541,
+          "orig_port": 541,
+          "resp_port": 541
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8309
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.8252
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.9314
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8814
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.5443
+            },
+            {
+              "feature": "duration",
+              "contribution": 1.0847
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0417
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0032
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.0015
+            }
+          ]
+        ]
+      },
+      "benign_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.7669
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.5275
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.5024
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0261
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5867
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3624
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2306
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0608
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5867
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3624
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2306
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0608
+            }
+          ]
+        ]
+      },
+      "known_attack_unknown": {
+        "sampled": 1902,
+        "feature_counts": {
+          "conn_state_RSTOS0": 1902,
+          "conn_state_S0": 1902,
+          "duration": 1902,
+          "orig_port": 1902,
+          "resp_port": 1902
+        },
+        "examples": [
+          [
+            {
+              "feature": "resp_port",
+              "contribution": -2.5634
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.0755
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.8436
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0221
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.0004
+            }
+          ],
+          [
+            {
+              "feature": "resp_port",
+              "contribution": -2.5634
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.0755
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.8436
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0221
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.0004
+            }
+          ],
+          [
+            {
+              "feature": "resp_port",
+              "contribution": -2.5634
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.0755
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.8436
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0221
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.0004
+            }
+          ]
+        ]
+      },
+      "top_features_held_out": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "top_features_benign_unknown": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "shared_top_features": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ]
+    },
+    "Okiru": {
+      "held_out_unknown": {
+        "sampled": 0,
+        "feature_counts": {},
+        "examples": []
+      },
+      "benign_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.587
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3614
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2308
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.062
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5867
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3624
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2306
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0608
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5867
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3624
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2306
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0608
+            }
+          ]
+        ]
+      },
+      "known_attack_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8309
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.8252
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.9314
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8814
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.5443
+            },
+            {
+              "feature": "duration",
+              "contribution": 1.0847
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0417
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0032
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.0015
+            }
+          ]
+        ]
+      },
+      "top_features_held_out": [],
+      "top_features_benign_unknown": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "shared_top_features": []
+    },
+    "DDoS": {
+      "held_out_unknown": {
+        "sampled": 1876,
+        "feature_counts": {
+          "conn_state_RSTOS0": 1876,
+          "conn_state_S0": 1876,
+          "duration": 1876,
+          "orig_port": 1876,
+          "resp_port": 1876
+        },
+        "examples": [
+          [
+            {
+              "feature": "resp_port",
+              "contribution": -2.5634
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.0755
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.8436
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0221
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.0004
+            }
+          ],
+          [
+            {
+              "feature": "resp_port",
+              "contribution": -2.5634
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.0755
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.8436
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0221
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.0004
+            }
+          ],
+          [
+            {
+              "feature": "resp_port",
+              "contribution": -2.5634
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.0755
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.8436
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0221
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.0004
+            }
+          ]
+        ]
+      },
+      "benign_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.6618
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.5532
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.5268
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0261
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.6618
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.5532
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.5268
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0261
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5867
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3624
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2306
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0608
+            }
+          ]
+        ]
+      },
+      "known_attack_unknown": {
+        "sampled": 567,
+        "feature_counts": {
+          "conn_state_RSTOS0": 567,
+          "conn_state_S0": 567,
+          "duration": 567,
+          "orig_port": 567,
+          "resp_port": 567
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8309
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.8252
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.9314
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8814
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.5443
+            },
+            {
+              "feature": "duration",
+              "contribution": 1.0847
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0417
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0032
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.0015
+            }
+          ]
+        ]
+      },
+      "top_features_held_out": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "top_features_benign_unknown": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "shared_top_features": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ]
+    },
+    "C&C": {
+      "held_out_unknown": {
+        "sampled": 18,
+        "feature_counts": {
+          "conn_state_RSTOS0": 18,
+          "conn_state_S0": 18,
+          "duration": 18,
+          "orig_port": 18,
+          "resp_port": 18
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3529
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.661
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.0528
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.0201
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0046
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.654
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.3611
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.3192
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0402
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3529
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.661
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.0202
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0126
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0046
+            }
+          ]
+        ]
+      },
+      "benign_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.0767
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.7076
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.335
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.1392
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0412
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.587
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.2566
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3407
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2338
+            },
+            {
+              "feature": "orig_port",
+              "contribution": -0.0196
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.6601
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.5521
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.5276
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0259
+            }
+          ]
+        ]
+      },
+      "known_attack_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8309
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.8252
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.9314
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8814
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.5443
+            },
+            {
+              "feature": "duration",
+              "contribution": 1.0847
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0417
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0032
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.0015
+            }
+          ]
+        ]
+      },
+      "top_features_held_out": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "top_features_benign_unknown": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "shared_top_features": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ]
+    },
+    "Attack": {
+      "held_out_unknown": {
+        "sampled": 8,
+        "feature_counts": {
+          "conn_state_RSTOS0": 8,
+          "conn_state_S0": 8,
+          "duration": 8,
+          "orig_port": 8,
+          "resp_port": 8
+        },
+        "examples": [
+          [
+            {
+              "feature": "duration",
+              "contribution": 4.0539
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -1.2335
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.411
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.2989
+            },
+            {
+              "feature": "orig_port",
+              "contribution": -0.0228
+            }
+          ],
+          [
+            {
+              "feature": "duration",
+              "contribution": 4.0539
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -1.2335
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": -0.411
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.2989
+            },
+            {
+              "feature": "orig_port",
+              "contribution": -0.0228
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.7564
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0693
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.057
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0402
+            }
+          ]
+        ]
+      },
+      "benign_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.3394
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.7669
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.5275
+            },
+            {
+              "feature": "resp_port",
+              "contribution": -0.5024
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": 0.0261
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5869
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3636
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2302
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0603
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": -1.5867
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 1.3624
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.3635
+            },
+            {
+              "feature": "duration",
+              "contribution": 0.2306
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0608
+            }
+          ]
+        ]
+      },
+      "known_attack_unknown": {
+        "sampled": 2000,
+        "feature_counts": {
+          "conn_state_RSTOS0": 2000,
+          "conn_state_S0": 2000,
+          "duration": 2000,
+          "orig_port": 2000,
+          "resp_port": 2000
+        },
+        "examples": [
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8309
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.8252
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 1.8281
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.9314
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.8814
+            },
+            {
+              "feature": "duration",
+              "contribution": -0.0509
+            },
+            {
+              "feature": "conn_state_S0",
+              "contribution": -0.0027
+            }
+          ],
+          [
+            {
+              "feature": "conn_state_S0",
+              "contribution": 1.5443
+            },
+            {
+              "feature": "duration",
+              "contribution": 1.0847
+            },
+            {
+              "feature": "orig_port",
+              "contribution": 0.0417
+            },
+            {
+              "feature": "resp_port",
+              "contribution": 0.0032
+            },
+            {
+              "feature": "conn_state_RSTOS0",
+              "contribution": 0.0015
+            }
+          ]
+        ]
+      },
+      "top_features_held_out": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "top_features_benign_unknown": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ],
+      "shared_top_features": [
+        "conn_state_RSTOS0",
+        "conn_state_S0",
+        "duration",
+        "orig_port",
+        "resp_port"
+      ]
+    }
+  }
+}
